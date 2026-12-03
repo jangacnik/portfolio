@@ -1,5 +1,5 @@
 <script>
-  import { content, mtgContent, socials, lastUpdated } from './lib/content.js';
+  import { content, mtgContent, socials, blogLink, lastUpdated } from './lib/content.js';
   import SocialIcon from './lib/SocialIcon.svelte';
   import { lang, applyLang, englishOnly } from './lib/lang.svelte.js';
   import LangSwitch from './lib/LangSwitch.svelte';
@@ -30,7 +30,7 @@
 {/if}
 
 <main>
-  <Hero hero={text.hero} scrollLabel={text.ui.scroll} ui={text.ui} />
+  <Hero hero={text.hero} scrollLabel={text.ui.scroll} ui={text.ui} links={isExperimental ? [...socials, blogLink] : socials} />
   <Experience title={text.ui.experience} items={text.experience} ui={text.ui} />
   {#if isExperimental}
     <ProjectDeck title={text.ui.projects} items={text.projects} ui={text.ui} />

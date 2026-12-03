@@ -11,7 +11,7 @@
   import D20Icon from './D20Icon.svelte';
   import { visitors } from './visitors.svelte.js';
 
-  let { hero, scrollLabel, ui } = $props();
+  let { hero, scrollLabel, ui, links = socials } = $props();
   const today = new Date();
   const hadBirthday = today.getMonth() > birthDate.getMonth() || (today.getMonth() === birthDate.getMonth() && today.getDate() >= birthDate.getDate());
   const age = today.getFullYear() - birthDate.getFullYear() - (hadBirthday ? 0 : 1);
@@ -76,7 +76,7 @@
               <Card title={hero.name} kind={ui.contact} footer={hero.location} tone="gold">
                 <div class="back-body">
                 <ul class="abilities">
-                  {#each socials as link}
+                  {#each links as link}
                     <li>
                       <a href={link.href} target="_blank" rel="noopener" onclick={(event) => event.stopPropagation()}>
                         <span class="loyalty"><SocialIcon name={link.key} /></span>

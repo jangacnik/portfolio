@@ -45,7 +45,7 @@ const educationPhotos = [img('education-masters'), img('education-bachelors')];
 
 const projectBase = {
   cardCrawl: { title: 'Card Crawl', href: 'https://card-crawl.gacnik.dev', photo: img('project-card-crawl'), tone: 'green', icon: 'gold', tech: ['Kotlin', 'Vert.x', 'Arrow', 'PostgreSQL', 'PostGIS', 'React', 'MapLibre', 'Kubernetes'] },
-  meishi: { title: 'Meishi', href: 'https://meishi.gacnik.dev', photo: img('project-meishi'), tone: 'blue', icon: 'artifact', tech: ['Kotlin', 'Vert.x', 'JWT', 'PostgreSQL', 'Vue.js', 'Kubernetes'] },
+  privateApps: { href: null, photo: null, tone: 'black', icon: 'artifact', tech: ['Kotlin', 'Spring Boot', 'Vert.x', 'React', 'Vue.js', 'PostgreSQL', 'Kubernetes'] },
 };
 
 const projects = (texts) => Object.entries(texts).map(([key, text]) => ({ ...projectBase[key], ...text }));
@@ -146,8 +146,8 @@ export const content = {
       { name: 'Japanese', level: 'Basic, studying', pct: 30 },
     ],
     projects: projects({
-      cardCrawl: { kind: 'Web app · Public beta', status: 'In development', text: 'Community-edited map of trading-card and board-game shops in Japan, Europe and the US, with revision history, reviews and 1,900+ shops imported from OpenStreetMap.' },
-      meishi: { kind: 'Single sign-on service', status: 'Live', text: 'My own account and sign-in service. One Meishi account signs you in to Card Crawl and my other apps, with invite-only registration.' },
+      cardCrawl: { kind: 'Web app · Public beta', status: 'In development', text: 'Community-edited map of trading-card and board-game shops with reviews and revision history. It currently lists shops in Japan, Europe and the US, and supports shops anywhere in the world.' },
+      privateApps: { title: 'Private apps', kind: 'Invite only · Self-hosted', status: 'Private', footer: 'Private · invite only', text: 'Small apps I build and run for myself and a few friends. They share one account through my own single sign-on service.' },
     }),
     contact: { heading: 'Let’s build something', note: 'Based in Japan · Spouse of Japanese national · No sponsorship required' },
   },
@@ -238,8 +238,8 @@ export const content = {
       { name: 'Japonščina', level: 'Osnovna, v učenju', pct: 30 },
     ],
     projects: projects({
-      cardCrawl: { kind: 'Spletna aplikacija · Javna beta', status: 'V razvoju', text: 'Zemljevid trgovin z zbirateljskimi kartami in družabnimi igrami na Japonskem, v Evropi in ZDA, ki ga ureja skupnost, z zgodovino sprememb, ocenami in več kot 1.900 trgovinami iz OpenStreetMap.' },
-      meishi: { kind: 'Storitev za enotno prijavo', status: 'V živo', text: 'Moja lastna storitev za račune in prijavo. En račun Meishi te prijavi v Card Crawl in moje druge aplikacije, registracija pa je mogoča samo s povabilom.' },
+      cardCrawl: { kind: 'Spletna aplikacija · Javna beta', status: 'V razvoju', text: 'Zemljevid trgovin z zbirateljskimi kartami in družabnimi igrami, ki ga ureja skupnost, z ocenami in zgodovino sprememb. Trenutno vsebuje trgovine na Japonskem, v Evropi in ZDA, podpira pa trgovine po vsem svetu.' },
+      privateApps: { title: 'Zasebne aplikacije', kind: 'Samo s povabilom · Lastno gostovanje', status: 'Zasebno', footer: 'Zasebno · samo s povabilom', text: 'Manjše aplikacije, ki jih razvijam in gostim zase in za nekaj prijateljev. Vse uporabljajo en račun prek moje lastne storitve za enotno prijavo.' },
     }),
     contact: { heading: 'Ustvarimo nekaj skupaj', note: 'Živim na Japonskem · Viza: zakonec japonskega državljana · Sponzorstvo ni potrebno' },
   },
@@ -330,8 +330,8 @@ export const content = {
       { name: 'Japanisch', level: 'Grundkenntnisse, im Studium', pct: 30 },
     ],
     projects: projects({
-      cardCrawl: { kind: 'Web-App · Öffentliche Beta', status: 'In Entwicklung', text: 'Von der Community gepflegte Karte mit Läden für Sammelkarten- und Brettspiele in Japan, Europa und den USA, mit Versionsverlauf, Bewertungen und über 1.900 Läden aus OpenStreetMap.' },
-      meishi: { kind: 'Single-Sign-on-Dienst', status: 'Live', text: 'Mein eigener Konto- und Anmeldedienst. Ein Meishi-Konto meldet dich bei Card Crawl und meinen anderen Apps an, die Registrierung erfolgt nur auf Einladung.' },
+      cardCrawl: { kind: 'Web-App · Öffentliche Beta', status: 'In Entwicklung', text: 'Von der Community gepflegte Karte mit Läden für Sammelkarten- und Brettspiele, mit Bewertungen und Versionsverlauf. Derzeit sind Läden in Japan, Europa und den USA eingetragen, unterstützt werden Läden weltweit.' },
+      privateApps: { title: 'Private Apps', kind: 'Nur auf Einladung · Selbst gehostet', status: 'Privat', footer: 'Privat · nur auf Einladung', text: 'Kleine Apps, die ich für mich und einige Freunde entwickle und betreibe. Alle nutzen ein gemeinsames Konto über meinen eigenen Single-Sign-on-Dienst.' },
     }),
     contact: { heading: 'Lass uns etwas bauen', note: 'Wohnhaft in Japan · Ehepartner eines japanischen Staatsangehörigen · Kein Sponsoring nötig' },
   },

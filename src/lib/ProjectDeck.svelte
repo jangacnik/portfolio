@@ -4,6 +4,8 @@
 
   let { title, items, ui } = $props();
 
+  const bean = ['M5.64 18.36A9 5.5 -45 0 1 18.36 5.64A9 5.5 -45 0 1 5.64 18.36z', 'M7 17c4-1 3-4 5-5s1-4 5-5'];
+
   const DEAL_STEP_MS = 320;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -54,12 +56,18 @@
   }
 </script>
 
+{#snippet cardBack()}
+  <span class="back-art">
+    <span class="back-oval"><svg viewBox="0 0 24 24" aria-hidden="true">{#each bean as d}<path {d} />{/each}</svg></span>
+  </span>
+{/snippet}
+
 <section id="projects" use:dealWhenVisible>
   <h2>{title}</h2>
   <div class="table" class:dealt>
     <div class="pile-spot">
       <button class="pile" bind:this={deck} onclick={dealAgain} aria-label={ui.deal} title={ui.deal} disabled={busy}>
-        <span class="back-art"></span>
+        {@render cardBack()}
       </button>
       <span class="hint">{ui.deal}</span>
     </div>
@@ -69,18 +77,20 @@
         <li class="slot" bind:this={slots[index]} style:--delay="{index * DEAL_STEP_MS}ms">
           <div class="flip" style:transform={dealt ? 'none' : offsets[index]}>
             <div class="face front">
-              <Card title={project.title} kind={project.kind} pt={project.status} tone={project.tone} icon={project.icon} footer={project.href.replace('https://', '')}>
-                {#snippet art()}<Placeholder label={project.title} src={project.photo} position="left top" />{/snippet}
+              <Card title={project.title} kind={project.kind} pt={project.status} tone={project.tone} icon={project.icon} footer={project.footer ?? project.href.replace('https://', '')}>
+                {#snippet art()}
+                  {#if project.photo}<Placeholder label={project.title} src={project.photo} position="left top" />{:else}<div class="plain-art"></div>{/if}
+                {/snippet}
                 {project.text}
               </Card>
             </div>
-            <div class="face back" aria-hidden="true"><span class="back-art"></span></div>
+            <div class="face back" aria-hidden="true">{@render cardBack()}</div>
           </div>
           <div class="details">
             <div class="tech">
               {#each project.tech as name}<span class="chip">{name}</span>{/each}
             </div>
-            <a class="visit" href={project.href} target="_blank" rel="noopener">{ui.visit} {project.title} ↗</a>
+            {#if project.href}<a class="visit" href={project.href} target="_blank" rel="noopener">{ui.visit} {project.title} ↗</a>{/if}
           </div>
         </li>
       {/each}
@@ -161,12 +171,36 @@
     height: 100%;
     border-radius: 1rem;
     border: 0.45rem solid #151110;
-    background:
-      radial-gradient(ellipse 34% 26% at 50% 50%, var(--accent-2) 0 58%, transparent 61%),
-      radial-gradient(ellipse 44% 34% at 50% 50%, #151110 0 70%, transparent 72%),
-      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.06) 0 6px, transparent 6px 12px),
-      linear-gradient(160deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000));
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #d2ae55, color-mix(in srgb, #d2ae55 70%, #8a6a1e));
     box-shadow: 0 10px 24px rgb(0 0 0 / 0.25);
+  }
+  /* Same gold frame and coffee bean as the profile card in the hero. */
+  .back-oval {
+    display: grid;
+    place-items: center;
+    width: 62%;
+    aspect-ratio: 3 / 4;
+    border: 2px solid #8a6a1e;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #f7eecf, #f0e4bc 70%);
+    box-shadow: inset 0 0 0 4px color-mix(in srgb, #d2ae55 60%, #fff);
+  }
+  .back-oval svg {
+    width: 55%;
+    fill: none;
+    stroke: #8a6a1e;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .plain-art {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(ellipse at 30% 25%, rgb(255 236 200 / 0.18), transparent 60%),
+      linear-gradient(150deg, #8b5e3c, #5a3a22 60%, #3d2716);
   }
   .details {
     display: grid;

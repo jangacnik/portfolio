@@ -9,13 +9,20 @@
   import Education from './lib/Education.svelte';
   import Reveal from './lib/Reveal.svelte';
   import VisitorCount from './lib/VisitorCount.svelte';
+  import ProjectDeck from './lib/ProjectDeck.svelte';
 
-  const isMtg = location.pathname.replace(/\/+$/, '') === '/mtg';
+  const path = location.pathname.replace(/\/+$/, '');
+  const isMtg = path === '/mtg';
+  const isExperimental = path === '/experimental';
   const text = $derived(isMtg ? mtgContent : content[lang.code]);
   const updated = $derived(new Intl.DateTimeFormat(lang.code, { month: 'long', year: 'numeric' }).format(lastUpdated));
 
   $effect(applyLang);
   if (isMtg) document.title = 'Backend Engineer — Jan Gačnik · MTG edition';
+  if (isExperimental) {
+    document.title = 'Backend Engineer — Jan Gačnik · Experimental';
+    document.head.append(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
+  }
 </script>
 
 {#if !englishOnly}
@@ -25,6 +32,9 @@
 <main>
   <Hero hero={text.hero} scrollLabel={text.ui.scroll} ui={text.ui} />
   <Experience title={text.ui.experience} items={text.experience} ui={text.ui} />
+  {#if isExperimental}
+    <ProjectDeck title={text.ui.projects} items={text.projects} ui={text.ui} />
+  {/if}
   <Skills title={text.ui.skills} groups={text.skills} ui={text.ui} />
   <Education title={text.ui.education} items={text.education}>
     {#snippet aside()}
@@ -66,7 +76,7 @@
 
 <footer class="updated">
   {text.ui.updated}: {updated} ·
-  {#if isMtg}<a href="/">Standard edition</a>{:else}<a href="/mtg">MTG edition</a>{/if}
+  {#if isMtg || isExperimental}<a href="/">Standard edition</a>{:else}<a href="/mtg">MTG edition</a>{/if}
   <VisitorCount label={text.ui.visitors} source={text.ui.visitorSource} />
 </footer>
 

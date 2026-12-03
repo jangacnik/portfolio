@@ -78,15 +78,14 @@
           <div class="flip" style:transform={dealt ? 'none' : offsets[index]}>
             <div class="face front">
               <Card title={project.title} kind={project.kind} pt={project.status} tone={project.tone} icon={project.icon} footer={project.footer ?? project.href.replace('https://', '')}>
-                {#snippet art()}
-                  {#if project.photo}<Placeholder label={project.title} src={project.photo} position="left top" />{:else}<div class="plain-art"></div>{/if}
-                {/snippet}
+                {#snippet art()}<Placeholder label={project.title} src={project.photo} position="left top" />{/snippet}
                 {project.text}
               </Card>
             </div>
             <div class="face back" aria-hidden="true">{@render cardBack()}</div>
           </div>
           <div class="details">
+            {#if project.about}<p class="about">{project.about}</p>{/if}
             <div class="tech">
               {#each project.tech as name}<span class="chip">{name}</span>{/each}
             </div>
@@ -195,12 +194,10 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .plain-art {
-    width: 100%;
-    height: 100%;
-    background:
-      radial-gradient(ellipse at 30% 25%, rgb(255 236 200 / 0.18), transparent 60%),
-      linear-gradient(150deg, #8b5e3c, #5a3a22 60%, #3d2716);
+  .about {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
   .details {
     display: grid;

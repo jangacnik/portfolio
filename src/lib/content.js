@@ -45,7 +45,7 @@ const educationPhotos = [img('education-masters'), img('education-bachelors')];
 
 const projectBase = {
   cardCrawl: { title: 'Card Crawl', href: 'https://card-crawl.gacnik.dev', photo: img('project-card-crawl'), tone: 'green', icon: 'gold', tech: ['Kotlin', 'Vert.x', 'Arrow', 'PostgreSQL', 'PostGIS', 'React', 'MapLibre', 'Kubernetes'] },
-  privateApps: { href: null, photo: null, tone: 'black', icon: 'artifact', tech: ['Kotlin', 'Spring Boot', 'Vert.x', 'React', 'Vue.js', 'PostgreSQL', 'Kubernetes'] },
+  privateApps: { href: null, photo: '/images/project-private-apps.svg', tone: 'black', icon: 'artifact', tech: ['Kotlin', 'Vert.x', 'Spring Boot', 'React', 'Vue.js', 'PostgreSQL', 'Kubernetes', 'Proxmox', 'Argo CD', 'Grafana'] },
 };
 
 const projects = (texts) => Object.entries(texts).map(([key, text]) => ({ ...projectBase[key], ...text }));
@@ -146,8 +146,8 @@ export const content = {
       { name: 'Japanese', level: 'Basic, studying', pct: 30 },
     ],
     projects: projects({
-      cardCrawl: { kind: 'Web app · Public beta', status: 'In development', text: 'Community-edited map of trading-card and board-game shops with reviews and revision history. It currently lists shops in Japan, Europe and the US, and supports shops anywhere in the world.' },
-      privateApps: { title: 'Private apps', kind: 'Invite only · Self-hosted', status: 'Private', footer: 'Private · invite only', text: 'Small apps I build and run for myself and a few friends. They share one account through my own single sign-on service.' },
+      cardCrawl: { kind: 'Web app · Public beta', status: 'In development', text: 'Community-edited map of trading-card and board-game shops. Lists shops in Japan, Europe and the US so far, built for shops worldwide. Sign-in uses Meishi, my own ID service for all my apps.' },
+      privateApps: { title: 'Private apps', kind: 'Invite only · Self-hosted', status: 'Private', footer: 'Private · invite only', text: 'Small apps I build and run for myself and a few friends, all signed in through Meishi, my own single sign-on service.', about: 'They run on my own small production platform at home: a Kubernetes cluster on Proxmox, with GitOps deployments through Argo CD, CI on Gitea Actions, and monitoring and alerting with Prometheus, Loki and Grafana.' },
     }),
     contact: { heading: 'Let’s build something', note: 'Based in Japan · Spouse of Japanese national · No sponsorship required' },
   },
@@ -238,8 +238,8 @@ export const content = {
       { name: 'Japonščina', level: 'Osnovna, v učenju', pct: 30 },
     ],
     projects: projects({
-      cardCrawl: { kind: 'Spletna aplikacija · Javna beta', status: 'V razvoju', text: 'Zemljevid trgovin z zbirateljskimi kartami in družabnimi igrami, ki ga ureja skupnost, z ocenami in zgodovino sprememb. Trenutno vsebuje trgovine na Japonskem, v Evropi in ZDA, podpira pa trgovine po vsem svetu.' },
-      privateApps: { title: 'Zasebne aplikacije', kind: 'Samo s povabilom · Lastno gostovanje', status: 'Zasebno', footer: 'Zasebno · samo s povabilom', text: 'Manjše aplikacije, ki jih razvijam in gostim zase in za nekaj prijateljev. Vse uporabljajo en račun prek moje lastne storitve za enotno prijavo.' },
+      cardCrawl: { kind: 'Spletna aplikacija · Javna beta', status: 'V razvoju', text: 'Zemljevid trgovin z zbirateljskimi kartami in družabnimi igrami, ki ga ureja skupnost. Zaenkrat trgovine na Japonskem, v Evropi in ZDA, podpira pa ves svet. Prijava prek Meishi, moje storitve za identiteto v vseh aplikacijah.' },
+      privateApps: { title: 'Zasebne aplikacije', kind: 'Samo s povabilom · Lastno gostovanje', status: 'Zasebno', footer: 'Zasebno · samo s povabilom', text: 'Manjše aplikacije, ki jih razvijam in gostim zase in za nekaj prijateljev. Prijava v vse poteka prek Meishi, moje lastne storitve za enotno prijavo.', about: 'Tečejo na moji lastni manjši produkcijski platformi doma: Kubernetes gruči na Proxmoxu, z GitOps nameščanjem prek Argo CD, CI v Gitea Actions ter nadzorom in opozorili s Prometheusom, Lokijem in Grafano.' },
     }),
     contact: { heading: 'Ustvarimo nekaj skupaj', note: 'Živim na Japonskem · Viza: zakonec japonskega državljana · Sponzorstvo ni potrebno' },
   },
@@ -330,8 +330,8 @@ export const content = {
       { name: 'Japanisch', level: 'Grundkenntnisse, im Studium', pct: 30 },
     ],
     projects: projects({
-      cardCrawl: { kind: 'Web-App · Öffentliche Beta', status: 'In Entwicklung', text: 'Von der Community gepflegte Karte mit Läden für Sammelkarten- und Brettspiele, mit Bewertungen und Versionsverlauf. Derzeit sind Läden in Japan, Europa und den USA eingetragen, unterstützt werden Läden weltweit.' },
-      privateApps: { title: 'Private Apps', kind: 'Nur auf Einladung · Selbst gehostet', status: 'Privat', footer: 'Privat · nur auf Einladung', text: 'Kleine Apps, die ich für mich und einige Freunde entwickle und betreibe. Alle nutzen ein gemeinsames Konto über meinen eigenen Single-Sign-on-Dienst.' },
+      cardCrawl: { kind: 'Web-App · Öffentliche Beta', status: 'In Entwicklung', text: 'Von der Community gepflegte Karte mit Läden für Sammelkarten- und Brettspiele. Bisher Japan, Europa und USA, ausgelegt für Läden weltweit. Anmeldung über Meishi, meinen ID-Dienst für alle meine Apps.' },
+      privateApps: { title: 'Private Apps', kind: 'Nur auf Einladung · Selbst gehostet', status: 'Privat', footer: 'Privat · nur auf Einladung', text: 'Kleine Apps, die ich für mich und einige Freunde entwickle und betreibe. Die Anmeldung läuft überall über Meishi, meinen eigenen Single-Sign-on-Dienst.', about: 'Sie laufen auf meiner eigenen kleinen Produktionsplattform zu Hause: einem Kubernetes-Cluster auf Proxmox, mit GitOps-Deployments über Argo CD, CI mit Gitea Actions sowie Monitoring und Alerting mit Prometheus, Loki und Grafana.' },
     }),
     contact: { heading: 'Lass uns etwas bauen', note: 'Wohnhaft in Japan · Ehepartner eines japanischen Staatsangehörigen · Kein Sponsoring nötig' },
   },

@@ -342,7 +342,7 @@ export const socials = [
   { key: 'github', name: 'GitHub', href: 'https://github.com/jangacnik', handle: 'jangacnik' },
 ];
 
-export const blogLink = { key: 'blog', name: 'Blog', href: 'https://blog.gacnik.dev', handle: 'blog.gacnik.dev' };
+export const blogLink = { key: 'brew', name: 'Brew with me', href: 'https://blog.gacnik.dev', handle: "Jan's Morning Brew" };
 
 export const birthDate = new Date(1999, 0, 20);
 

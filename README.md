@@ -1,7 +1,7 @@
 # Personal Website
 
 ![Svelte](https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![i18n](https://img.shields.io/badge/languages-EN%20%7C%20SL%20%7C%20DE-0ea5e9)
 ![Docker](https://img.shields.io/badge/deploy-Docker%20%7C%20nginx-2496ed?logo=docker&logoColor=white)
 
@@ -12,7 +12,7 @@ My CV as a trading-card collection. Experience, skills and education are dealt a
 - Trading-card UI: foil borders, art window, stat footer and holo shine on hover
 - Horizontal scroll-snap card stacks with prev/next buttons, dots and touch swipe
 - Timeline for experience and education
-- Three languages (English, Slovenian, German); the card colours change with the language
+- English only for now; Slovenian and German translations are kept behind `englishOnly` in `src/lib/lang.svelte.js` (the card colours change with the language)
 - Scroll-reveal animations
 - Static output, no backend
 

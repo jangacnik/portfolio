@@ -45,6 +45,12 @@ body {
   overflow-x: hidden;
 }
 
+/* Animations (the hero card flies in from the right) must not widen the page:
+   mobile Safari ignores overflow on body and zooms out to fit the wider layout. */
+#app {
+  overflow-x: clip;
+}
+
 section {
   max-width: 960px;
   margin: 0 auto;

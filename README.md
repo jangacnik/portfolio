@@ -56,4 +56,4 @@ public/images/   Card art
 
 ## Deployment
 
-CI runs on every branch. The `Dockerfile` builds the site and serves `dist/` with nginx on port 8080. See `cicd_plan.md` and `implementation_plan.md` for the pipeline and design plans.
+CI runs on every branch. The `Dockerfile` builds the site and serves `dist/` with nginx on port 8080. See `docs/cicd-plan.md` and `docs/tcg-design-plan.md` for the pipeline and design plans.
